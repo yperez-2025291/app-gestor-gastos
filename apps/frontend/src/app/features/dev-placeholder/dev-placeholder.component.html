@@ -1,0 +1,48 @@
+<div class="dashboard-layout">
+  <header class="navbar">
+    <div class="nav-brand">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">GastosApp</span>
+    </div>
+
+    <div class="user-profile">
+      <div class="avatar">{{ userName.charAt(0) }}</div>
+      <div class="user-info">
+        <span class="user-name">{{ userName }}</span>
+        <span class="user-email">{{ userEmail }}</span>
+      </div>
+      <app-button variant="secondary" (onClick)="logout()">
+        Cerrar Sesión
+      </app-button>
+    </div>
+  </header>
+
+  <main class="content">
+    <app-card [glass]="true" class="dev-banner">
+      <div class="badge-tag">FASE 1 COMPLETADA</div>
+      <div class="dev-icon">🚀</div>
+      <h1>¡Sesión Iniciada con Éxito!</h1>
+      <p class="description">
+        El módulo de autenticación está completamente integrado y protegido con tokens JWT. Estamos construyendo las siguientes fases (Gastos, Categorías y Reportes).
+      </p>
+
+      <div class="status-grid">
+        <div class="status-card active">
+          <span class="status-dot green"></span>
+          <span>Autenticación JWT</span>
+          <small>Completado</small>
+        </div>
+        <div class="status-card pending">
+          <span class="status-dot yellow"></span>
+          <span>Gestión de Categorías</span>
+          <small>En Desarrollo</small>
+        </div>
+        <div class="status-card pending">
+          <span class="status-dot yellow"></span>
+          <span>Registro de Gastos</span>
+          <small>Próximamente</small>
+        </div>
+      </div>
+    </app-card>
+  </main>
+</div>

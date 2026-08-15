@@ -1,0 +1,47 @@
+/* apps/frontend/src/styles.css */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Paleta Base - Dark Mode Financiero */
+  --bg-main: #0d0e1b;
+  --bg-surface: #131525;
+  --card-bg: rgba(29, 31, 54, 0.7);
+  --card-border: #323656;
+  
+  /* Colores Neón & Acentos */
+  --primary: #6c5ce7;
+  --primary-hover: #5a4bcf;
+  --primary-glow: rgba(108, 92, 231, 0.35);
+  --accent-cyan: #00cec9;
+  
+  /* Textos */
+  --text-primary: #ffffff;
+  --text-secondary: #9ea3c0;
+  --text-muted: #646888;
+  
+  /* Estados */
+  --danger: #ff7675;
+  --danger-bg: rgba(255, 118, 117, 0.12);
+  --success: #55efc4;
+
+  /* Formas y Efectos */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
