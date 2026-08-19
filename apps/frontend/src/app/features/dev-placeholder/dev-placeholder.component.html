@@ -1,48 +1,50 @@
-<div class="dashboard-layout">
-  <header class="navbar">
-    <div class="nav-brand">
-      <span class="logo-icon">⚡</span>
+<div class="page-container">
+  <!-- Barra Superior -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="logo-icon"></span>
       <span class="logo-text">GastosApp</span>
     </div>
-
-    <div class="user-profile">
-      <div class="avatar">{{ userName.charAt(0) }}</div>
-      <div class="user-info">
-        <span class="user-name">{{ userName }}</span>
-        <span class="user-email">{{ userEmail }}</span>
-      </div>
-      <app-button variant="secondary" (onClick)="logout()">
-        Cerrar Sesión
-      </app-button>
-    </div>
+    <app-button variant="secondary" (onClick)="logout()">
+      Cerrar Sesión
+    </app-button>
   </header>
 
-  <main class="content">
-    <app-card [glass]="true" class="dev-banner">
-      <div class="badge-tag">FASE 1 COMPLETADA</div>
-      <div class="dev-icon">🚀</div>
-      <h1>¡Sesión Iniciada con Éxito!</h1>
-      <p class="description">
-        El módulo de autenticación está completamente integrado y protegido con tokens JWT. Estamos construyendo las siguientes fases (Gastos, Categorías y Reportes).
-      </p>
-
-      <div class="status-grid">
-        <div class="status-card active">
-          <span class="status-dot green"></span>
-          <span>Autenticación JWT</span>
-          <small>Completado</small>
-        </div>
-        <div class="status-card pending">
-          <span class="status-dot yellow"></span>
-          <span>Gestión de Categorías</span>
-          <small>En Desarrollo</small>
-        </div>
-        <div class="status-card pending">
-          <span class="status-dot yellow"></span>
-          <span>Registro de Gastos</span>
-          <small>Próximamente</small>
-        </div>
+  <!-- Contenido Principal -->
+  <main class="main-content">
+    <app-card [glass]="true">
+      <div class="placeholder-body">
+        <div class="icon-glow"></div>
+        <h1>Trabajo en Progreso</h1>
+        <p>Estamos construyendo el panel de control principal. ¡Pronto estará disponible!</p>
       </div>
     </app-card>
   </main>
+
+  <!-- Modal Oscurecido para Expiración de Sesión -->
+  <div class="modal-overlay" *ngIf="showSessionModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="warning-icon"></span>
+        <h2>Su sesión ha expirado</h2>
+      </div>
+      <p>¿Desea extender su sesión para continuar trabajando sin perder los cambios?</p>
+      
+      <div class="modal-actions">
+        <app-button 
+          variant="primary" 
+          [isLoading]="isExtending" 
+          (onClick)="extendSession()">
+          Extender sesión
+        </app-button>
+        
+        <app-button 
+          variant="secondary" 
+          [disabled]="isExtending" 
+          (onClick)="logout()">
+          Cancelar
+        </app-button>
+      </div>
+    </div>
+  </div>
 </div>

@@ -11,5 +11,6 @@ router.post('/login', controller.login);
 
 // Rutas Protegidas
 router.get('/me', authenticateJwt, controller.getProfile);
+router.post('/refresh-token', authenticateJwt, controller.refreshToken);
 
 export default router;

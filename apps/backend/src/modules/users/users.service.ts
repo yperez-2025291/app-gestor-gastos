@@ -82,4 +82,42 @@ export class UsersService {
       token,
     };
   }
+
+  async refreshToken(userId: string) {
+    // 1. Verificar que el usuario siga existiendo en la base de datos
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+    });
+
+    if (!user) {
+      throw new Error('Usuario no encontrado');
+    }
+
+    // 2. Generar un nuevo Token JWT con un tiempo de expiración renovado
+    const secret = process.env.JWT_SECRET || 'fallback_secret';
+
+    const signOptions: jwt.SignOptions = {
+      expiresIn: (process.env.JWT_EXPIRES_IN as jwt.SignOptions['expiresIn']) || '1d',
+    };
+
+    const newToken = jwt.sign(
+      {
+        sub: user.id,
+        email: user.email,
+        role: user.role,
+      },
+      secret,
+      signOptions
+    );
+
+    return {
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+      token: newToken,
+    };
+  }
 }

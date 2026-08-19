@@ -4,7 +4,7 @@
     <div class="glow-orb orb-2"></div>
     <div class="brand-content">
       <div class="logo-badge">
-        <span class="logo-icon">⚡</span>
+        <span class="logo-icon"></span>
         <span class="logo-text">GastosApp</span>
       </div>
       <h1>Empieza a gestionar tus finanzas</h1>
@@ -20,7 +20,7 @@
       </div>
 
       <div *ngIf="errorMessage" class="alert-danger">
-        ⚠️ {{ errorMessage }}
+        {{ errorMessage }}
       </div>
 
       <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">

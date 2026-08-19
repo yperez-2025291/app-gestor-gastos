@@ -62,6 +62,17 @@ export class AuthService {
     return this.http.post<RegisterResponse>(`${this.apiUrl}/register`, credentials);
   }
 
+  refreshToken(): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/refresh-token`, {}).pipe(
+      tap((response) => {
+        if (response.data.token) {
+          this.tokenStorage.saveToken(response.data.token);
+          this.tokenStorage.saveUser(response.data.user);
+        }
+      })
+    );
+  }
+
   logout(): void {
     this.tokenStorage.clear();
   }

@@ -91,4 +91,27 @@ export class UsersController {
       res.status(500).json({ message: 'Error al obtener perfil del usuario' });
     }
   };
+
+  refreshToken = async (req: AuthenticatedRequest, res: Response): Promise<void> => {
+    try {
+      if (!req.user?.sub) {
+        res.status(401).json({ message: 'Usuario no autenticado' });
+        return;
+      }
+
+      // Renovar token usando el ID decodificado en req.user
+      const result = await this.usersService.refreshToken(req.user.sub);
+
+      res.status(200).json({
+        message: 'Sesión extendida correctamente',
+        data: result,
+      });
+    } catch (error) {
+      if (error instanceof Error) {
+        res.status(400).json({ message: error.message });
+        return;
+      }
+      res.status(500).json({ message: 'Error al extender la sesión' });
+    }
+  };
 }
