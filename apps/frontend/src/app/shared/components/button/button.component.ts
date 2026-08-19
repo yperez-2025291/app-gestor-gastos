@@ -31,13 +31,13 @@ import { CommonModule } from '@angular/common';
       transition: var(--transition);
     }
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), #8c7ae6);
-      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+      color: var(--text-primary);
       box-shadow: 0 4px 15px var(--primary-glow);
     }
     .btn-primary:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(108, 92, 231, 0.5);
+      box-shadow: 0 6px 20px var(--primary-glow);
     }
     .btn-secondary {
       background: var(--bg-surface);
@@ -45,7 +45,7 @@ import { CommonModule } from '@angular/common';
       border: 1px solid var(--card-border);
     }
     .btn-secondary:hover:not(:disabled) {
-      background: var(--card-border);
+      background: var(--accent-purple);
     }
     .btn:disabled {
       opacity: 0.6;
@@ -55,9 +55,9 @@ import { CommonModule } from '@angular/common';
     .spinner {
       width: 18px;
       height: 18px;
-      border: 2px solid rgba(255,255,255,0.3);
+      border: 2px solid rgba(227, 227, 227, 0.3);
       border-radius: 50%;
-      border-top-color: #fff;
+      border-top-color: var(--text-primary);
       animation: spin 0.8s linear infinite;
     }
     @keyframes spin {

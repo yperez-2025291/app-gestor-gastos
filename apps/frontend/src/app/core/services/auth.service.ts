@@ -22,6 +22,23 @@ export interface LoginResponse {
   };
 }
 
+export interface RegisterRequest {
+  name: string;
+  email: string;
+  password: string;
+}
+
+export interface RegisterResponse {
+  message: string;
+  data: {
+    id: string;
+    name: string;
+    email: string;
+    role: string;
+    createdAt: string;
+  };
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -39,6 +56,10 @@ export class AuthService {
         }
       })
     );
+  }
+
+  register(credentials: RegisterRequest): Observable<RegisterResponse> {
+    return this.http.post<RegisterResponse>(`${this.apiUrl}/register`, credentials);
   }
 
   logout(): void {

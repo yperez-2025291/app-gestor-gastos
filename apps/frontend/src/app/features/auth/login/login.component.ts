@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { CardComponent } from '../../../shared/components/card/card.component';
 import { InputComponent } from '../../../shared/components/input/input.component';
@@ -13,6 +13,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
   imports: [
     CommonModule,
     ReactiveFormsModule,
+    RouterLink,
     CardComponent,
     InputComponent,
     ButtonComponent

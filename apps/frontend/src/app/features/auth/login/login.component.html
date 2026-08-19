@@ -20,7 +20,7 @@
       </div>
 
       <div *ngIf="errorMessage" class="alert-danger">
-        ⚠️ {{ errorMessage }}
+        {{ errorMessage }}
       </div>
 
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
@@ -48,6 +48,10 @@
           Iniciar Sesión
         </app-button>
       </form>
+
+      <div class="form-footer">
+        <p>¿No tienes una cuenta? <a routerLink="/register" class="link">Regístrate aquí</a></p>
+      </div>
     </app-card>
   </div>
 </div>
